@@ -5,7 +5,7 @@ public enum Axis: int { X, Y, Z }
 
 public static class AxisExtensions
 {
-    public static Vector3 GetRotationVector(this Axis axis) =>
+    public static Vector3 GetAxisVector(this Axis axis) =>
         axis switch
         {
             Axis.X => Vector3.right,

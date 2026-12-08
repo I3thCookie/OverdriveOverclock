@@ -8,19 +8,18 @@ public readonly struct Rotation
     public readonly float Angle;
     public readonly Vector3 Axis;
 
-    public Rotation(float duration, float angle, Vector3 axis)
+    public Rotation(float duration, float angle, Axis axis)
     {
-        Duration = duration;
+        Duration = Mathf.Max(Constants.MinDuration,
+            duration > 0f ? duration : Constants.SecondsPerRotation);
         Angle = angle;
-        Axis = axis;
+        Axis = axis.GetAxisVector().normalized;
     }
 }
 
-/// <summary>Object Rotator that always rotates around local axes.</summary>
+/// <summary>Object rotator that always rotates around local axes.</summary>
 public sealed class Rotator : MonoBehaviour
 {
-    private const float MinDuration = 0.0001f;
-
     [Tooltip("Object to be rotated")]
     [SerializeField] private GameObject RotationTargetObject;
 
@@ -32,19 +31,15 @@ public sealed class Rotator : MonoBehaviour
     public Quaternion StartRotation { get; private set; }
 
     private readonly Queue<Rotation> _Rotations = new();
-    public IReadOnlyList<Rotation> Rotations => _Rotations.ToList().AsReadOnly();
+    public IReadOnlyList<Rotation> Rotations => _Rotations.ToList();
 
     public bool IsRotating => HasRotation || _Rotations.Count > 0;
     public float RotationProgress =>
         HasRotation ? Mathf.Clamp01((float)RotationTime / CurrentRotation.Duration): 0f;
 
-    public void EnqueueRotation(Axis axis, float angle, float duration = -1f) =>
-        _Rotations.Enqueue(new Rotation
-        (
-            Mathf.Max(MinDuration, duration > 0f ? duration : Constants.SecondsPerRotation),
-            angle,
-            axis.GetRotationVector().normalized
-        ));
+    public void EnqueueRotation(Rotation rotation) => _Rotations.Enqueue(rotation);
+    public void EnqueueRotation(float duration, float angle, Axis axis) =>
+        _Rotations.Enqueue(new Rotation(duration, angle, axis));
 
     public void ClearRotationQueue() => _Rotations.Clear();
 
