@@ -46,7 +46,7 @@ public sealed class BoostAction : GameAction
     public BoostAction(string name, float cooldown, int stage, float boost)
         : base(name, cooldown, stage) => Boost = boost;
 
-	protected override void ExecuteAction(Player player) => player.BoostSpeed(Boost);
+	protected override void ExecuteAction(Player player) => player.Boost(Boost);
 }
 
 public sealed class RotationAction : GameAction

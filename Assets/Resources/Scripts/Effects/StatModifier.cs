@@ -1,16 +1,21 @@
 using System;
 
-public enum Stat: int { Speed, Damage, Income, ComboDuration, ComboDamage, Utility }
 public enum ModifierKind: int { Flat, Multiplication, Override } // In order of application
-public enum StackKind: int { Linear, Once, Diminish } // Diminish : Copy n * DiminishFactor^(n-1)
+public enum StackKind: int { Linear, Diminish, Once } // Diminish : Copy n * DiminishFactor^(n-1)
+public enum Stat: int {
+    Gravity, Income,
+    Acceleration, SpeedCap,
+    Damage, Knockback,
+    ComboDamage, ComboDuration
+}
 
 public sealed class StatModifier
 {
     public float DiminishFactor { get; private set; } = Constants.DefaultDiminishFactor;
     public float Value { get; private set; }
-    public Stat TargetStat { get; }
     public ModifierKind Kind { get; private set; }
     public StackKind Stacking { get; private set; } = StackKind.Linear;
+    public Stat TargetStat { get; }
 
     public StatModifier(Stat targetStat, float value, ModifierKind kind)
     {
@@ -38,24 +43,24 @@ public sealed class StatModifier
         return this;
     }
 
-    private float GetCopyScaling(int copies)
+    ///<summary>Returns a multiplier to be used for this <see cref="StatModifier"/>.</summary>
+    public float Effective(int copies)
     {
         if (copies <= 0) return 0f;
-        return Stacking switch
-        {
-            StackKind.Once => 1f,
-            StackKind.Diminish => DiminishTermSum(DiminishFactor, copies),
-            _ => copies
-        };
-    }
-
-    ///<summary>Used by <see cref="Player"/> when counting modification strength for application.</summary>
-    public float Effective(int copies) =>
-        Kind switch
+        return Kind switch
         {
             ModifierKind.Flat => Value * GetCopyScaling(copies),
             ModifierKind.Multiplication => MathF.Pow(Value, GetCopyScaling(copies)),
             _ => Value // Override + default
+        };
+    }
+    
+    private float GetCopyScaling(int copies) =>
+        Stacking switch
+        {
+            StackKind.Once => 1f,
+            StackKind.Diminish => DiminishTermSum(DiminishFactor, copies),
+            _ => copies
         };
 
     private static float DiminishTermSum(float diminishFactor, int copies)
@@ -63,10 +68,10 @@ public sealed class StatModifier
         float sum = 0f;
         float term = 1f;
         for (int i = 0; i < copies; i++)
-            {
+        {
             sum += term;
             term *= diminishFactor;
-            }
+        }
         return sum;
     }
 }

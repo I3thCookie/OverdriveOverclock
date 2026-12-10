@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public sealed class StatusEffect : IMultiEffect
@@ -5,16 +6,18 @@ public sealed class StatusEffect : IMultiEffect
     public string Name { get; private set; } = Constants.PlaceholderName;
     public float Duration { get; private set; } // Seconds
     public float LeftoverDuration { get; private set; } // Seconds
-    public StatModifier[] Effects { get; }
     public Player Owner { get; private set; } = null;
+
+    private readonly List<StatModifier> _Effects = new();
+    public IReadOnlyList<StatModifier> Effects => _Effects;
 
     public bool IsActive => Owner != null;
 
-    public StatusEffect(string name, float duration, StatModifier[] effects)
+    public StatusEffect(string name, float duration, List<StatModifier> effects)
     {
         Name = name;
         Duration = Mathf.Max(0f, duration);
-        Effects = effects;
+        _Effects = effects;
     }
 
     public void Activate(Player player)

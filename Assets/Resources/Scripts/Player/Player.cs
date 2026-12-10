@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public sealed class Player : MonoBehaviour, INamed
@@ -8,9 +9,11 @@ public sealed class Player : MonoBehaviour, INamed
 
     public string Name { get; } = Constants.PlaceholderName;
     public int Stage { get; private set; } = 0;
+    public float Currency { get; private set; } = 0;
 
     private readonly List<StatusEffect> _Effects = new();
     public IReadOnlyList<StatusEffect> Effects => _Effects;
+    public IReadOnlyDictionary<Stat, List<StatModifier>> StatModifications => GetStatModifications();
     private readonly List<Upgrade> _Upgrades = new();
     public IReadOnlyList<Upgrade> Upgrades => _Upgrades;
 
@@ -18,15 +21,28 @@ public sealed class Player : MonoBehaviour, INamed
     {
         for (int i = _Effects.Count - 1; i >= 0; i--)
             _Effects[i].Tick(Time.deltaTime);
+        
+        if (Car.IsGrounded) Rotator.ClearRotationQueue();
     }
 
-    public void BoostSpeed(float boost) { }
-    public void Rotate(Rotation rotation) { }
+    public bool TrySpend(float cost)
+    {
+        if (Currency < cost) return false;
+        Currency -= cost;
+        return true;
+    }
 
-    public void AddStatusEffect(StatusEffect newEffect) { }
-    public void RemoveStatusEffect(StatusEffect targetEffect) { }
+    public void Boost(float boost) { }
+    public void Rotate(Rotation rotation) => Rotator.EnqueueRotation(rotation);
 
-    public void UpgradeAdd(Upgrade upgrade) => _Upgrades.Add(upgrade);
+    public void AddStatusEffect(StatusEffect newEffect) => _Effects.Add(newEffect);
+    public void RemoveStatusEffect(StatusEffect targetEffect) => _Effects.Remove(targetEffect);
+
+    public void AddUpgrade(Upgrade upgrade) => _Upgrades.Add(upgrade);
+
+    private IReadOnlyDictionary<Stat, List<StatModifier>> GetStatModifications() =>
+        _Effects
+            .SelectMany(static s => s.Effects)
+            .GroupBy(static s => s.TargetStat)
+            .ToDictionary(static g => g.Key, static g => g.ToList());
 }
-
-public sealed class Car : ObjectNavigator { }

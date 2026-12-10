@@ -1,6 +1,18 @@
 /// <summary>A static class containing all constants region grouped by origin class.</summary>
 public static class Constants
 {
+    ///<see cref="Car"/>
+    #region
+
+    /// <summary>Default motor power.</summary>
+    public const float MotorTorque = 800f;
+    /// <summary>Default steering angle.</summary>
+    public const float MaxSteerAngle = 800f;
+    /// <summary>Default soft speed cap.</summary>
+    public const float SoftMaxSpeed = 100f;
+
+    #endregion
+
     ///<see cref="Rotator"/>
     #region
 
@@ -14,13 +26,15 @@ public static class Constants
     ///<see cref="StatModifier"/>
     #region 
 
+    /// <summary>Default diminishing factor for stacking modifiers.</summary>
     public const float DefaultDiminishFactor = 0.5f;
 
     #endregion
 
-    ///<see cref="StatusEffect"/>
+    ///<see cref="INamed"/>
     #region
 
+    /// <summary>Default name for INamed children.</summary>
     public const string PlaceholderName = "placeholer";
 
     #endregion
