@@ -29,7 +29,7 @@ public sealed class StatModifier
     public static StatModifier Multiplication(Stat stat, float value) => new(stat, value, ModifierKind.Multiplication);
     public static StatModifier Set(Stat stat, float value) => new(stat, value, ModifierKind.Override);
 
-    // Creation Extensions
+    // Creation extensions
     public StatModifier Once()
     {
         Stacking = StackKind.Once;

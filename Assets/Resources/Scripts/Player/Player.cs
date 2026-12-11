@@ -7,15 +7,18 @@ public sealed class Player : MonoBehaviour, INamed
     [field: SerializeField] public Rotator Rotator { get; private set; }
     [field: SerializeField] public Car Car { get; private set; } // Rotator target
 
-    public string Name { get; } = Constants.PlaceholderName;
+    public string Name { get; } = Constants.PlaceholderString;
     public int Stage { get; private set; } = 0;
     public float Currency { get; private set; } = 0;
 
     private readonly List<StatusEffect> _Effects = new();
     public IReadOnlyList<StatusEffect> Effects => _Effects;
-    public IReadOnlyDictionary<Stat, List<StatModifier>> StatModifications => GetStatModifications();
     private readonly List<Upgrade> _Upgrades = new();
     public IReadOnlyList<Upgrade> Upgrades => _Upgrades;
+    private readonly List<Curse> _Curses = new();
+    public IReadOnlyList<Curse> Curses => _Curses;
+
+    public IReadOnlyDictionary<Stat, List<StatModifier>> StatModifications => GetStatModifications();
 
     void Update()
     {
@@ -39,6 +42,7 @@ public sealed class Player : MonoBehaviour, INamed
     public void RemoveStatusEffect(StatusEffect targetEffect) => _Effects.Remove(targetEffect);
 
     public void AddUpgrade(Upgrade upgrade) => _Upgrades.Add(upgrade);
+    public void AddCurse(Curse curse) => _Curses.Add(curse);
 
     private IReadOnlyDictionary<Stat, List<StatModifier>> GetStatModifications() =>
         _Effects

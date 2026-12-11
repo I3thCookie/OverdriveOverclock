@@ -4,36 +4,46 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-[RequireComponent(typeof(Rigidbody))]
 public sealed class Car : MonoBehaviour
 {
     [Header("Rigid Body")]
     [SerializeField] private Rigidbody rb = null;
-    [SerializeField] private Vector3 CenterMassOffset = new(0f, -0.5f, 0f);
+    [SerializeField] private Vector3 CenterMassOffset = Constants.CenterMassOffset;
 
     [Header("Wheels")]
     [SerializeField] private List<Wheel> Wheels;
+
+    [Header("Steering Cutomization")]
+    [SerializeField] private float SteerFrames = Constants.SteerFrames;
+    [SerializeField] private float ReturnFrames = Constants.ReturnFrames;
+
+    [Header("Brakes Cutomization")]
+    [SerializeField] private float BrakeTorque = Constants.BrakeTorque;
 
     [Header("Car Customization")]
     [SerializeField] private float BaseMotorTorque = Constants.MotorTorque;
     [SerializeField] private float MaxSteerAngle = Constants.MaxSteerAngle;
     [SerializeField] private float BaseSoftMaxSpeed = Constants.SoftMaxSpeed;
 
-    /// Values to be scaled via <see cref="StatModifier"/>: Acceleration and SpeedCap respectively
-    public float MotorTorque { get; private set; } = 0;
-    public float SoftMaxSpeed { get; private set; } = 0;
-
     private Controls controls;
 
     // Cached inputs
     private float InputAcceleration;
     private float InputSteering;
+    private float CurrentSteering;
+
+    /// Values to be scaled via <see cref="StatModifier"/>: Acceleration and SpeedCap respectively
+    public float MotorTorque { get; private set; } = 0;
+    public float SoftMaxSpeed { get; private set; } = 0;
 
     public Vector3 CurrentSpeed => rb.linearVelocity * 3.6f;
     public float SpeedKmh => CurrentSpeed.magnitude;
     public float ForwardSpeed => Vector3.Dot(CurrentSpeed, transform.forward);
-    public float SteerAngle => Wheels.Where(static w => w.Steer == true).ToList()[0].Collider.steerAngle;
+    public float SteerAngle => Wheels.Where(static w => w.Steer).ToList()[0].Collider.steerAngle;
     public bool IsGrounded => Wheels.Any(w => w.Collider.isGrounded);
+    public bool IsBraking =>
+        (InputAcceleration < 0f && ForwardSpeed > 0.5f)
+        || (InputAcceleration > 0f && ForwardSpeed < -0.5f);
 
     void Awake()
     {
@@ -62,22 +72,45 @@ public sealed class Car : MonoBehaviour
 
     private void ApplyAccelerate()
     {
+        float brake = IsBraking ? Mathf.Abs(InputAcceleration) * BrakeTorque : 0f;
         foreach (Wheel w in Wheels)
         {
-            if (CurrentSpeed.magnitude > SoftMaxSpeed) continue;
-            if (w.Drive) w.Collider.motorTorque = InputAcceleration * MotorTorque;
+            // Drive
+            float motor = 0f; // To prevent input stickiness
+            if (CurrentSpeed.magnitude <= SoftMaxSpeed && w.Drive)
+                motor = InputAcceleration * MotorTorque;
+            w.Collider.motorTorque = motor;
+
+            // Brake
+            w.Collider.brakeTorque = brake;
         }
     }
 
     private void ApplySteering()
     {
+        float steeringRate = 1f;
+        float target = InputSteering;
+        float rate = Mathf.Approximately(target, 0f) ? ReturnFrames : SteerFrames;
+
+        if (target != 0f && CurrentSteering != 0f && Mathf.Sign(target) != Mathf.Sign(CurrentSteering))
+            steeringRate = Constants.SteeringSnapThroughRate;
+
+        CurrentSteering = Mathf.MoveTowards(CurrentSteering, target, steeringRate * rate * Time.deltaTime);
+
         foreach (Wheel w in Wheels)
-            if (w.Steer) w.Collider.steerAngle = InputSteering * MaxSteerAngle;
+            if (w.Steer) w.Collider.steerAngle = CurrentSteering * MaxSteerAngle;
     }
 
-    private void UpdateWheelVisuals() => throw new NotImplementedException();
+    private void UpdateWheelVisuals()
+    {
+        foreach (Wheel w in Wheels)
+        {
+            w.Collider.GetWorldPose(out Vector3 pos, out Quaternion rot);
+            w.Mesh.SetPositionAndRotation(pos, rot);
+        }
+    }
 
-    // Range -1 to 1 inputs (1D Axis)
+    // Range -1 to 1 inputs (1D Axis) : Accelerate and Steer
 
     private void OnEnable()
     {

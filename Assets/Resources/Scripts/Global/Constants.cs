@@ -1,15 +1,27 @@
+using UnityEngine;
+
 /// <summary>A static class containing all constants region grouped by origin class.</summary>
 public static class Constants
 {
     ///<see cref="Car"/>
     #region
 
+    /// <summary>Default center of mass offset.</summary>
+    public readonly static Vector3 CenterMassOffset = new(0f, -0.5f, 0f);
+    /// <summary>Frames to steer from 0 to 1.</summary>
+    public const float SteerFrames = 3f;
+    /// <summary>Frames to steer from 1 to 0.</summary>
+    public const float ReturnFrames = 5f;
+    /// <summary>Default braking power.</summary>
+    public const float BrakeTorque = 1000f;
     /// <summary>Default motor power.</summary>
     public const float MotorTorque = 800f;
     /// <summary>Default steering angle.</summary>
-    public const float MaxSteerAngle = 800f;
+    public const float MaxSteerAngle = 30f;
     /// <summary>Default soft speed cap.</summary>
-    public const float SoftMaxSpeed = 100f;
+    public const float SoftMaxSpeed = 200f;
+    /// <summary>Multiplier for switching steering directions.</summary>
+    public const float SteeringSnapThroughRate = 1.75f;
 
     #endregion
 
@@ -35,7 +47,7 @@ public static class Constants
     #region
 
     /// <summary>Default name for INamed children.</summary>
-    public const string PlaceholderName = "placeholer";
+    public const string PlaceholderString = "placeholer";
 
     #endregion
 }
