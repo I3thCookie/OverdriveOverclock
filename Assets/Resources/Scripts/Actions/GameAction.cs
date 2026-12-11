@@ -10,7 +10,7 @@ public abstract class GameAction : INamed, IRequiresStage
 
     public float TimeSinceLastUse => Time.time - LastUsed;
     public bool IsOffCooldown => TimeSinceLastUse >= Cooldown;
-        
+
     public GameAction(string name, float cooldown, int stage)
     {
         Name = name;
@@ -65,6 +65,9 @@ public sealed class RotationAction : GameAction
 
     public RotationAction(string name, float cooldown, int stage, Rotation rotation)
         : base(name, cooldown, stage) => Rotation = rotation;
+    
+    public RotationAction(string name, float cooldown, int stage, float duration, float angle, Axis axis)
+        : base(name, cooldown, stage) => Rotation = new Rotation(duration, angle, axis);
 
 	protected override void ExecuteAction(Player player) => player.Rotate(Rotation);
 }

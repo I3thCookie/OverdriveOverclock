@@ -7,7 +7,7 @@ using UnityEngine.InputSystem;
 public sealed class Car : MonoBehaviour
 {
     [Header("Rigid Body")]
-    [SerializeField] private Rigidbody rb = null;
+    [SerializeField] private Rigidbody RigidBody = null;
     [SerializeField] private Vector3 CenterMassOffset = Constants.CenterMassOffset;
 
     [Header("Wheels")]
@@ -28,7 +28,7 @@ public sealed class Car : MonoBehaviour
     [Header("Jumping Cutomization")]
     [SerializeField] private Vector3 JumpForce = Constants.JumpForce;
 
-    private Controls controls;
+    private Controls Controls;
 
     // Cached inputs
     private float InputAcceleration;
@@ -44,7 +44,7 @@ public sealed class Car : MonoBehaviour
     public float SoftMaxSpeed { get; private set; } = 0;
     public int JumpCount { get; private set; } = Constants.BaseJumps;
 
-    public Vector3 CurrentSpeed => rb.linearVelocity * 3.6f;
+    public Vector3 CurrentSpeed => RigidBody.linearVelocity * 3.6f;
     public float SpeedKmh => CurrentSpeed.magnitude;
     public float ForwardSpeed => Vector3.Dot(CurrentSpeed, transform.forward);
     public float SteerAngle => Wheels.Where(static w => w.Steer).ToList()[0].Collider.steerAngle;
@@ -64,10 +64,10 @@ public sealed class Car : MonoBehaviour
 
     void Awake()
     {
-        if (rb == null) Debug.Log($"No rigidbody attached {this}");
-        rb.centerOfMass += CenterMassOffset;
+        if (RigidBody == null) Debug.Log($"No rigidbody attached {this}");
+        RigidBody.centerOfMass += CenterMassOffset;
 
-        controls = new Controls();
+        Controls = new Controls();
 
         // Limiting negative values
 
@@ -134,36 +134,39 @@ public sealed class Car : MonoBehaviour
     {
         AvailibleJumps--;
         TimeSinceJump = 0f;
-        rb.AddForce(JumpForce, ForceMode.Impulse);
+        RigidBody.AddForce(JumpForce, ForceMode.Impulse);
     }
+
+    public void Boost(float boost) =>
+        RigidBody.AddRelativeForce(new Vector3(0f, 0f, boost), ForceMode.Impulse);
 
     // Range -1 to 1 inputs (1D Axis) : Accelerate and Steer
 
     private void OnEnable()
     {
-        controls.Driving.Accelerate.performed += OnAccelerate;
-        controls.Driving.Accelerate.canceled  += OnAccelerate;
-        controls.Driving.Steer.performed      += OnSteer;
-        controls.Driving.Steer.canceled       += OnSteer;
-        controls.Actions.Jump.performed       += OnJump;
+        Controls.Driving.Accelerate.performed += OnAccelerate;
+        Controls.Driving.Accelerate.canceled  += OnAccelerate;
+        Controls.Driving.Steer.performed      += OnSteer;
+        Controls.Driving.Steer.canceled       += OnSteer;
+        Controls.Actions.Jump.performed       += OnJump;
 
-        controls.Driving.Enable();
-        controls.Actions.Enable();
+        Controls.Driving.Enable();
+        Controls.Actions.Enable();
     }
 
     private void OnDisable()
     {
-        controls.Driving.Accelerate.performed -= OnAccelerate;
-        controls.Driving.Accelerate.canceled  -= OnAccelerate;
-        controls.Driving.Steer.performed      -= OnSteer;
-        controls.Driving.Steer.canceled       -= OnSteer;
-        controls.Actions.Jump.performed       -= OnJump;
+        Controls.Driving.Accelerate.performed -= OnAccelerate;
+        Controls.Driving.Accelerate.canceled  -= OnAccelerate;
+        Controls.Driving.Steer.performed      -= OnSteer;
+        Controls.Driving.Steer.canceled       -= OnSteer;
+        Controls.Actions.Jump.performed       -= OnJump;
 
-        controls.Driving.Disable();
-        controls.Actions.Disable();
+        Controls.Driving.Disable();
+        Controls.Actions.Disable();
     }
 
-    private void OnDestroy() => controls.Dispose();
+    private void OnDestroy() => Controls.Dispose();
 
     private void OnAccelerate(InputAction.CallbackContext ctx) => InputAcceleration = ctx.ReadValue<float>();
     private void OnSteer(InputAction.CallbackContext ctx) => InputSteering = ctx.ReadValue<float>();

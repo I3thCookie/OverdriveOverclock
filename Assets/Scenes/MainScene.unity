@@ -609,6 +609,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 222aa4f279dc7b946ba5b4c820c94548, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Car
+--- !u!54 &670826472 stripped
+Rigidbody:
+  m_CorrespondingSourceObject: {fileID: 7935740316106524248, guid: 2b6df6f6eacc65b4d845e09c08945594, type: 3}
+  m_PrefabInstance: {fileID: 4059706037959745188}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -831,6 +836,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1697365169669020983, guid: 2b6df6f6eacc65b4d845e09c08945594, type: 3}
+      propertyPath: m_SidewaysFriction.m_Stiffness
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 6240752655806920127, guid: 2b6df6f6eacc65b4d845e09c08945594, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0
@@ -880,12 +889,36 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7105082146468795742, guid: 2b6df6f6eacc65b4d845e09c08945594, type: 3}
+      propertyPath: RigidBody
+      value: 
+      objectReference: {fileID: 670826472}
+    - target: {fileID: 7105082146468795742, guid: 2b6df6f6eacc65b4d845e09c08945594, type: 3}
       propertyPath: BrakeTorque
       value: 1500
       objectReference: {fileID: 0}
     - target: {fileID: 7105082146468795742, guid: 2b6df6f6eacc65b4d845e09c08945594, type: 3}
       propertyPath: JumpForce.y
       value: 10000
+      objectReference: {fileID: 0}
+    - target: {fileID: 7105082146468795742, guid: 2b6df6f6eacc65b4d845e09c08945594, type: 3}
+      propertyPath: CenterMassOffset.y
+      value: -0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7534945119441792550, guid: 2b6df6f6eacc65b4d845e09c08945594, type: 3}
+      propertyPath: m_SidewaysFriction.m_Stiffness
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7935740316106524248, guid: 2b6df6f6eacc65b4d845e09c08945594, type: 3}
+      propertyPath: m_Mass
+      value: 1200
+      objectReference: {fileID: 0}
+    - target: {fileID: 8904455596602248399, guid: 2b6df6f6eacc65b4d845e09c08945594, type: 3}
+      propertyPath: m_SidewaysFriction.m_Stiffness
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 9063085482090731753, guid: 2b6df6f6eacc65b4d845e09c08945594, type: 3}
+      propertyPath: m_SidewaysFriction.m_Stiffness
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

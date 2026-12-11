@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 public sealed class Consumable : ModifierHolder<StatusEffect>
@@ -10,22 +11,22 @@ public sealed class Consumable : ModifierHolder<StatusEffect>
         : base(name, description, effects)
     {
         Cost = cost;
-        Stack = stack;
+        Stack = Math.Min(Constants.MaxConsumableStack, stack);
         RequiredStage = stage;
     }
 
     public bool TryConsume(Player player)
     {
-        if (player.Stage < RequiredStage || !player.TrySpend(Cost)) return false;
+        if (player.Stage < RequiredStage) return false;
         Stack--;
         foreach (StatusEffect effect in _Effects)
             player.AddStatusEffect(effect);
         return true;
     }
 
-    public bool TryAddConsumable()
+    public bool TryAddConsumable(Player player)
     {
-        if (Stack++ <= Constants.MaxConsumableStack) return false;
+        if (Stack++ > Constants.MaxConsumableStack || !player.TrySpend(Cost)) return false;
         Stack++;
         return true;
     }
