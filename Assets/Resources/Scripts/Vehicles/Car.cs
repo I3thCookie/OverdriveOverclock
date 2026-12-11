@@ -25,6 +25,9 @@ public sealed class Car : MonoBehaviour
     [SerializeField] private float MaxSteerAngle = Constants.MaxSteerAngle;
     [SerializeField] private float BaseSoftMaxSpeed = Constants.SoftMaxSpeed;
 
+    [Header("Jumping Cutomization")]
+    [SerializeField] private Vector3 JumpForce = Constants.JumpForce;
+
     private Controls controls;
 
     // Cached inputs
@@ -32,22 +35,36 @@ public sealed class Car : MonoBehaviour
     private float InputSteering;
     private float CurrentSteering;
 
-    /// Values to be scaled via <see cref="StatModifier"/>: Acceleration and SpeedCap respectively
+    private readonly float GroundJumpLockout = 0.5f; // Seconds
+    private float TimeSinceJump = 0;
+    public int AvailibleJumps { get; private set; } = 0;
+
+    /// Values to be scaled via <see cref="StatModifier"/>: Acceleration, SpeedCap, Jumps respectively
     public float MotorTorque { get; private set; } = 0;
     public float SoftMaxSpeed { get; private set; } = 0;
+    public int JumpCount { get; private set; } = Constants.BaseJumps;
 
     public Vector3 CurrentSpeed => rb.linearVelocity * 3.6f;
     public float SpeedKmh => CurrentSpeed.magnitude;
     public float ForwardSpeed => Vector3.Dot(CurrentSpeed, transform.forward);
     public float SteerAngle => Wheels.Where(static w => w.Steer).ToList()[0].Collider.steerAngle;
-    public bool IsGrounded => Wheels.Any(w => w.Collider.isGrounded);
     public bool IsBraking =>
         (InputAcceleration < 0f && ForwardSpeed > 0.5f)
         || (InputAcceleration > 0f && ForwardSpeed < -0.5f);
 
+    public bool IsGrounded
+    {
+        get
+        {
+            foreach (var w in Wheels)
+                if (w.Collider.isGrounded) return true;
+            return false;
+        }
+    }
+
     void Awake()
     {
-        if (rb == null) rb = GetComponent<Rigidbody>();
+        if (rb == null) Debug.Log($"No rigidbody attached {this}");
         rb.centerOfMass += CenterMassOffset;
 
         controls = new Controls();
@@ -66,6 +83,9 @@ public sealed class Car : MonoBehaviour
     {
         ApplyAccelerate();
         ApplySteering();
+
+        TimeSinceJump += Time.deltaTime;
+        if (IsGrounded && TimeSinceJump >= GroundJumpLockout) AvailibleJumps = JumpCount;
     }
 
     void LateUpdate() => UpdateWheelVisuals();
@@ -110,6 +130,13 @@ public sealed class Car : MonoBehaviour
         }
     }
 
+    private void Jump()
+    {
+        AvailibleJumps--;
+        TimeSinceJump = 0f;
+        rb.AddForce(JumpForce, ForceMode.Impulse);
+    }
+
     // Range -1 to 1 inputs (1D Axis) : Accelerate and Steer
 
     private void OnEnable()
@@ -118,8 +145,10 @@ public sealed class Car : MonoBehaviour
         controls.Driving.Accelerate.canceled  += OnAccelerate;
         controls.Driving.Steer.performed      += OnSteer;
         controls.Driving.Steer.canceled       += OnSteer;
+        controls.Actions.Jump.performed       += OnJump;
 
         controls.Driving.Enable();
+        controls.Actions.Enable();
     }
 
     private void OnDisable()
@@ -128,12 +157,18 @@ public sealed class Car : MonoBehaviour
         controls.Driving.Accelerate.canceled  -= OnAccelerate;
         controls.Driving.Steer.performed      -= OnSteer;
         controls.Driving.Steer.canceled       -= OnSteer;
+        controls.Actions.Jump.performed       -= OnJump;
 
         controls.Driving.Disable();
+        controls.Actions.Disable();
     }
 
     private void OnDestroy() => controls.Dispose();
 
     private void OnAccelerate(InputAction.CallbackContext ctx) => InputAcceleration = ctx.ReadValue<float>();
     private void OnSteer(InputAction.CallbackContext ctx) => InputSteering = ctx.ReadValue<float>();
+    public void OnJump(InputAction.CallbackContext ctx)
+    {
+        if (ctx.performed && AvailibleJumps > 0) Jump();
+    }
 }

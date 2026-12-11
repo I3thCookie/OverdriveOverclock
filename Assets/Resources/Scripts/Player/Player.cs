@@ -4,13 +4,15 @@ using UnityEngine;
 
 public sealed class Player : MonoBehaviour, INamed
 {
-    [field: SerializeField] public Rotator Rotator { get; private set; }
-    [field: SerializeField] public Car Car { get; private set; } // Rotator target
+    [SerializeField] private Rotator Rotator = null;
+    [SerializeField] private Car Car = null; // Rotator target
 
     public string Name { get; } = Constants.PlaceholderString;
     public int Stage { get; private set; } = 0;
     public float Currency { get; private set; } = 0;
 
+    private readonly GameAction[] _Actions = new GameAction[10];
+    public IReadOnlyList<GameAction> Actions => _Actions;
     private readonly List<StatusEffect> _Effects = new();
     public IReadOnlyList<StatusEffect> Effects => _Effects;
     private readonly List<Upgrade> _Upgrades = new();
@@ -18,7 +20,11 @@ public sealed class Player : MonoBehaviour, INamed
     private readonly List<Curse> _Curses = new();
     public IReadOnlyList<Curse> Curses => _Curses;
 
-    public IReadOnlyDictionary<Stat, List<StatModifier>> StatModifications => GetStatModifications();
+    void Awake()
+    {
+        if (Rotator == null) Debug.Log($"No rotator found : {this}");
+        if (Car == null) Debug.Log($"No car found : {this}");
+    }
 
     void Update()
     {
@@ -43,6 +49,14 @@ public sealed class Player : MonoBehaviour, INamed
 
     public void AddUpgrade(Upgrade upgrade) => _Upgrades.Add(upgrade);
     public void AddCurse(Curse curse) => _Curses.Add(curse);
+
+    public float ApplyStatModifications(float value, Stat type)
+    {
+        var modifiers = GetStatModifications()[type];
+        foreach (var mod in modifiers.OrderBy(static s => s.Kind))
+            value = mod.Apply(value, modifiers.Count);
+        return value;
+    }
 
     private IReadOnlyDictionary<Stat, List<StatModifier>> GetStatModifications() =>
         _Effects

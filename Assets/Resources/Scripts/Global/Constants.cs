@@ -13,15 +13,26 @@ public static class Constants
     /// <summary>Frames to steer from 1 to 0.</summary>
     public const float ReturnFrames = 5f;
     /// <summary>Default braking power.</summary>
-    public const float BrakeTorque = 1000f;
+    public const float BrakeTorque = 1500f;
     /// <summary>Default motor power.</summary>
     public const float MotorTorque = 800f;
     /// <summary>Default steering angle.</summary>
     public const float MaxSteerAngle = 30f;
     /// <summary>Default soft speed cap.</summary>
     public const float SoftMaxSpeed = 200f;
+    /// <summary>Default jump force direction and strength.</summary>
+    public readonly static Vector3 JumpForce = new(0f, 10000f, 0f);
+    /// <summary>Default jump count.</summary>
+    public const int BaseJumps = 1;
     /// <summary>Multiplier for switching steering directions.</summary>
     public const float SteeringSnapThroughRate = 1.75f;
+
+    #endregion
+
+    ///<see cref="Consumable"/>
+    #region
+
+    public const int MaxConsumableStack = 64;
 
     #endregion
 
@@ -36,7 +47,7 @@ public static class Constants
     #endregion
 
     ///<see cref="StatModifier"/>
-    #region 
+    #region
 
     /// <summary>Default diminishing factor for stacking modifiers.</summary>
     public const float DefaultDiminishFactor = 0.5f;

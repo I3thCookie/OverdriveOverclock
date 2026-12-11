@@ -212,7 +212,7 @@ Transform:
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
   m_LocalRotation: {x: 0.17842482, y: 0.000000018932926, z: -0.0000000034331946, w: 0.98395354}
-  m_LocalPosition: {x: 1, y: 4, z: -3}
+  m_LocalPosition: {x: 1, y: 3.5, z: -3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -464,8 +464,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c3d1d005570fa347b9bd0bd83e76de3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
-  <Rotator>k__BackingField: {fileID: 558055546}
-  <Car>k__BackingField: {fileID: 670826471}
+  Rotator: {fileID: 558055546}
+  Car: {fileID: 670826471}
 --- !u!4 &558055548
 Transform:
   m_ObjectHideFlags: 0
@@ -740,7 +740,7 @@ MonoBehaviour:
       Offset: {x: 0, y: 0}
   CenterOnActivate: 1
   TargetOffset: {x: 0, y: 0, z: 0}
-  Damping: {x: 0.5, y: 0.5}
+  Damping: {x: 0, y: 0}
   Lookahead:
     Enabled: 0
     Time: 0
@@ -817,7 +817,7 @@ Transform:
   m_GameObject: {fileID: 1036985908}
   serializedVersion: 2
   m_LocalRotation: {x: 0.1784248, y: 0.000000018932926, z: -0.0000000034331942, w: 0.9839536}
-  m_LocalPosition: {x: 1, y: 4, z: -3}
+  m_LocalPosition: {x: 1, y: 3.5, z: -3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -831,6 +831,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 6240752655806920127, guid: 2b6df6f6eacc65b4d845e09c08945594, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6386089015113844761, guid: 2b6df6f6eacc65b4d845e09c08945594, type: 3}
       propertyPath: m_Name
       value: Car
@@ -874,6 +878,14 @@ PrefabInstance:
     - target: {fileID: 6805780119488656865, guid: 2b6df6f6eacc65b4d845e09c08945594, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7105082146468795742, guid: 2b6df6f6eacc65b4d845e09c08945594, type: 3}
+      propertyPath: BrakeTorque
+      value: 1500
+      objectReference: {fileID: 0}
+    - target: {fileID: 7105082146468795742, guid: 2b6df6f6eacc65b4d845e09c08945594, type: 3}
+      propertyPath: JumpForce.y
+      value: 10000
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

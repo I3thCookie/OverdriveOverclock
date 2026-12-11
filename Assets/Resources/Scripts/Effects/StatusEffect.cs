@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public sealed class StatusEffect : ModifierHolder
+public sealed class StatusEffect : ModifierHolder<StatModifier>
 {
     public float Duration { get; private set; } // Seconds
     public float LeftoverDuration { get; private set; } // Seconds

@@ -4,7 +4,7 @@ public enum ModifierKind: int { Flat, Multiplication, Override } // In order of 
 public enum StackKind: int { Linear, Diminish, Once } // Diminish : Copy n * DiminishFactor^(n-1)
 public enum Stat: int {
     Gravity, Income,
-    Acceleration, SpeedCap,
+    Acceleration, SpeedCap, Jumps,
     Damage, Knockback,
     ComboDamage, ComboDuration
 }
@@ -38,40 +38,32 @@ public sealed class StatModifier
 
     public StatModifier Diminish(float diminish)
     {
+        if (diminish is < 0f or > 1f)
+            throw new ArgumentOutOfRangeException(nameof(diminish),
+                "Expected diminish factor to be in range 0..1.");
         Stacking = StackKind.Diminish;
         DiminishFactor = diminish;
         return this;
     }
 
-    ///<summary>Returns a multiplier to be used for this <see cref="StatModifier"/>.</summary>
-    public float Effective(int copies)
-    {
-        if (copies <= 0) return 0f;
-        return Kind switch
+    ///<summary>Applies copies stacked copies of this modifier to value.</summary>
+    public float Apply(float value, int copies) =>
+        copies <= 0 ? value : Kind switch
         {
-            ModifierKind.Flat => Value * GetCopyScaling(copies),
-            ModifierKind.Multiplication => MathF.Pow(Value, GetCopyScaling(copies)),
-            _ => Value // Override + default
+            ModifierKind.Flat => value + Value * GetCopyScaling(copies),
+            ModifierKind.Multiplication => value * MathF.Pow(Value, GetCopyScaling(copies)),
+            ModifierKind.Override => Value, // Stacking is ignored for overrides
+            _ => value
         };
-    }
-    
+
     private float GetCopyScaling(int copies) =>
         Stacking switch
         {
             StackKind.Once => 1f,
-            StackKind.Diminish => DiminishTermSum(DiminishFactor, copies),
-            _ => copies
+            StackKind.Diminish => GeometricSum(DiminishFactor, copies),
+            _ => copies // Linear + default
         };
 
-    private static float DiminishTermSum(float diminishFactor, int copies)
-    {
-        float sum = 0f;
-        float term = 1f;
-        for (int i = 0; i < copies; i++)
-        {
-            sum += term;
-            term *= diminishFactor;
-        }
-        return sum;
-    }
+    private static float GeometricSum(float r, int n) =>
+        n <= 0 ? 0f : MathF.Abs(1f - r) < 1e-6f ? n : (1f - MathF.Pow(r, n)) / (1f - r);
 }

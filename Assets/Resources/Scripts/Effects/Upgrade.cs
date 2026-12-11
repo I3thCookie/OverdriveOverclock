@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-public sealed class Upgrade : ModifierHolder, IRequiresStage
+public sealed class Upgrade : ModifierHolder<StatModifier>, IRequiresStage
 {
     public readonly float Cost;
     public int RequiredStage { get; } = 0;

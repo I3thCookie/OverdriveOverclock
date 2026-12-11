@@ -49,6 +49,16 @@ public sealed class BoostAction : GameAction
 	protected override void ExecuteAction(Player player) => player.Boost(Boost);
 }
 
+public sealed class ConsumableAction : GameAction
+{
+    public Consumable Consumable { get; }
+
+    public ConsumableAction(string name, float cooldown, int stage, Consumable consumable)
+        : base(name, cooldown, stage) => Consumable = consumable;
+
+    protected override void ExecuteAction(Player player) => Consumable.TryConsume(player);
+}
+
 public sealed class RotationAction : GameAction
 {
     public Rotation Rotation { get; }

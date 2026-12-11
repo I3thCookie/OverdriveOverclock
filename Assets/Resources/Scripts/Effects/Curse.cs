@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-public sealed class Curse : ModifierHolder, IRequiresStage
+public sealed class Curse : ModifierHolder<StatModifier>, IRequiresStage
 {
     public int RequiredStage { get; } = 0;
 
