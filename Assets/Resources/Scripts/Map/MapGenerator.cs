@@ -16,7 +16,6 @@ public sealed class MapGenerator : MonoBehaviour
     [SerializeField] private int MapZ = Constants.MapZ;
 
     [Header("Generation")]
-    [SerializeField] private float ChunkSize = 100f;
     [Tooltip("Seed to determine all the generation randomness (Map only)")]
     [SerializeField] private int Seed = 0;
 
@@ -101,7 +100,8 @@ public sealed class MapGenerator : MonoBehaviour
 
         // Creating the chunk
         Chunk chosenChunk = c[random.Next(c.Count)];
-        chunk = chosenChunk.Instantiate(new Vector3(x * ChunkSize, 0f, z * ChunkSize), transform);
+        chunk = chosenChunk.Instantiate(new Vector3(
+            x * Constants.ChunkSize, 0f, z * Constants.ChunkSize), transform);
         chunk.RootPlane.name = $"Chunk:{x}_{z}";
         return true;
     }

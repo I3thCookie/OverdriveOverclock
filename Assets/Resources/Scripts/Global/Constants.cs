@@ -40,10 +40,11 @@ public static class Constants
     #region
 
     public const int MapX = 50;
-
     public const int MapZ = 50;
-
-    public static readonly (int dx, int dz)[] Orthogonal = { ( 0,  1), ( 1,  0), ( 0, -1), (-1,  0) };
+    /// <summary>Prefab size (all are squares).</summary>
+    public const float ChunkSize = 100f;
+    /// <summary>Offsets for orthogonal connections : N E S W.</summary>
+    public static readonly (int dx, int dz)[] Orthogonal = { (0, 1), (1, 0), (0, -1), (-1, 0) };
 
     #endregion
 
