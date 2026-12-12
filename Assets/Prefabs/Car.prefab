@@ -295,7 +295,7 @@ WheelCollider:
     m_ExtremumValue: 1
     m_AsymptoteSlip: 0.5
     m_AsymptoteValue: 0.75
-    m_Stiffness: 1
+    m_Stiffness: 3
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -581,7 +581,7 @@ WheelCollider:
     m_ExtremumValue: 1
     m_AsymptoteSlip: 0.5
     m_AsymptoteValue: 0.75
-    m_Stiffness: 1
+    m_Stiffness: 3
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -652,7 +652,7 @@ WheelCollider:
     m_ExtremumValue: 1
     m_AsymptoteSlip: 0.5
     m_AsymptoteValue: 0.75
-    m_Stiffness: 1
+    m_Stiffness: 3
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -821,7 +821,7 @@ WheelCollider:
     m_ExtremumValue: 1
     m_AsymptoteSlip: 0.5
     m_AsymptoteValue: 0.75
-    m_Stiffness: 1
+    m_Stiffness: 3
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -843,7 +843,7 @@ GameObject:
   - component: {fileID: 7935740316106524248}
   - component: {fileID: 7105082146468795742}
   m_Layer: 6
-  m_Name: TestCar
+  m_Name: Car
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -858,7 +858,7 @@ Transform:
   m_GameObject: {fileID: 6386089015113844761}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1, y: 2, z: 1}
+  m_LocalPosition: {x: 1, y: 5, z: 1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -907,23 +907,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 222aa4f279dc7b946ba5b4c820c94548, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Car
-  rb: {fileID: 7935740316106524248}
+  RigidBody: {fileID: 7935740316106524248}
   CenterMassOffset: {x: 0, y: -0.5, z: 0}
   Wheels:
-  - <Collider>k__BackingField: {fileID: 9063085482090731753}
-    <Mesh>k__BackingField: {fileID: 6481710477512993357}
+  - Collider: {fileID: 9063085482090731753}
+    Mesh: {fileID: 6481710477512993357}
     Drive: 0
     Steer: 1
-  - <Collider>k__BackingField: {fileID: 7534945119441792550}
-    <Mesh>k__BackingField: {fileID: 6681461510041815965}
+  - Collider: {fileID: 7534945119441792550}
+    Mesh: {fileID: 6681461510041815965}
     Drive: 0
     Steer: 1
-  - <Collider>k__BackingField: {fileID: 8904455596602248399}
-    <Mesh>k__BackingField: {fileID: 2375749215175003626}
+  - Collider: {fileID: 8904455596602248399}
+    Mesh: {fileID: 2375749215175003626}
     Drive: 1
     Steer: 0
-  - <Collider>k__BackingField: {fileID: 1697365169669020983}
-    <Mesh>k__BackingField: {fileID: 2085856345230445545}
+  - Collider: {fileID: 1697365169669020983}
+    Mesh: {fileID: 2085856345230445545}
     Drive: 1
     Steer: 0
   SteerFrames: 3
@@ -933,7 +933,6 @@ MonoBehaviour:
   MaxSteerAngle: 30
   BaseSoftMaxSpeed: 200
   JumpForce: {x: 0, y: 10000, z: 0}
-  MaxJumpDuration: 100
 --- !u!1 &6774534956333914008
 GameObject:
   m_ObjectHideFlags: 0

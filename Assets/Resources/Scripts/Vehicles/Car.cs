@@ -37,7 +37,7 @@ public sealed class Car : MonoBehaviour
 
     private readonly float GroundJumpLockout = 0.5f; // Seconds
     private float TimeSinceJump = 0;
-    public int AvailibleJumps { get; private set; } = 0;
+    public int AvailableJumps { get; private set; } = 0;
 
     /// Values to be scaled via <see cref="StatModifier"/>: Acceleration, SpeedCap, Jumps respectively
     public float MotorTorque { get; private set; } = 0;
@@ -47,7 +47,7 @@ public sealed class Car : MonoBehaviour
     public Vector3 CurrentSpeed => RigidBody.linearVelocity * 3.6f;
     public float SpeedKmh => CurrentSpeed.magnitude;
     public float ForwardSpeed => Vector3.Dot(CurrentSpeed, transform.forward);
-    public float SteerAngle => Wheels.Where(static w => w.Steer).ToList()[0].Collider.steerAngle;
+    public float SteerAngle => Wheels.First(static w => w.Steer).Collider.steerAngle;
     public bool IsBraking =>
         (InputAcceleration < 0f && ForwardSpeed > 0.5f)
         || (InputAcceleration > 0f && ForwardSpeed < -0.5f);
@@ -85,7 +85,7 @@ public sealed class Car : MonoBehaviour
         ApplySteering();
 
         TimeSinceJump += Time.deltaTime;
-        if (IsGrounded && TimeSinceJump >= GroundJumpLockout) AvailibleJumps = JumpCount;
+        if (IsGrounded && TimeSinceJump >= GroundJumpLockout) AvailableJumps = JumpCount;
     }
 
     void LateUpdate() => UpdateWheelVisuals();
@@ -132,7 +132,7 @@ public sealed class Car : MonoBehaviour
 
     private void Jump()
     {
-        AvailibleJumps--;
+        AvailableJumps--;
         TimeSinceJump = 0f;
         RigidBody.AddForce(JumpForce, ForceMode.Impulse);
     }
@@ -172,6 +172,6 @@ public sealed class Car : MonoBehaviour
     private void OnSteer(InputAction.CallbackContext ctx) => InputSteering = ctx.ReadValue<float>();
     public void OnJump(InputAction.CallbackContext ctx)
     {
-        if (ctx.performed && AvailibleJumps > 0) Jump();
+        if (ctx.performed && AvailableJumps > 0) Jump();
     }
 }

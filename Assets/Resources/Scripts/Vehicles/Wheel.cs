@@ -4,8 +4,9 @@ using UnityEngine;
 [RequireComponent(typeof(WheelCollider))]
 public sealed class Wheel
 {
-    [field: SerializeField] public WheelCollider Collider { get; private set; }
-    [field: SerializeField] public Transform Mesh { get; private set; }
+    public WheelCollider Collider;
+    public Transform Mesh;
+
     [Header("Wheel Type")]
     public bool Drive;
     public bool Steer;

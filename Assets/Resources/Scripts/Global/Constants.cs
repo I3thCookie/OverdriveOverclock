@@ -36,6 +36,17 @@ public static class Constants
 
     #endregion
 
+    ///<see cref="MapGenerator"/>
+    #region
+
+    public const int MapX = 50;
+
+    public const int MapZ = 50;
+
+    public static readonly (int dx, int dz)[] Orthogonal = { ( 0,  1), ( 1,  0), ( 0, -1), (-1,  0) };
+
+    #endregion
+
     ///<see cref="Rotator"/>
     #region
 
