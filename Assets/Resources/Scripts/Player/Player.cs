@@ -40,8 +40,6 @@ public sealed class Player : MonoBehaviour, INamed
     {
         for (int i = _Effects.Count - 1; i >= 0; i--)
             _Effects[i].Tick(Time.deltaTime);
-        
-        Debug.Log(Score);
     }
 
     void FixedUpdate() { if (Car.IsGrounded) Rotator.ClearRotationQueue(); }

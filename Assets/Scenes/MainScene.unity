@@ -424,6 +424,7 @@ GameObject:
   - component: {fileID: 558055547}
   - component: {fileID: 558055546}
   - component: {fileID: 558055549}
+  - component: {fileID: 558055550}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -486,6 +487,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3fd832309b16c8440906deb0c66fdd63, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Scoring
+--- !u!114 &558055550
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 558055545}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a242582583e67d4c939ef21be35c3fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Timer
 --- !u!1 &670826469 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6386089015113844761, guid: f6ec3448f02c3a04085afbdb82e56498, type: 3}
