@@ -34,14 +34,17 @@ public sealed class Player : MonoBehaviour, INamed
         if (Scoring == null) Debug.Log($"No scoring found : {this}");
 
         Controls = new Controls();
+
+        Subscribe();
     }
+    
+    private void Subscribe() => Timer.TimerEnded += OnDisable;
+    public void Dispose() => Timer.TimerEnded -= OnDisable;
 
     void Update()
     {
         for (int i = _Effects.Count - 1; i >= 0; i--)
             _Effects[i].Tick(Time.deltaTime);
-        
-        Debug.Log(Score);
     }
 
     void FixedUpdate() { if (Car.IsGrounded) Rotator.ClearRotationQueue(); }
@@ -104,6 +107,7 @@ public sealed class Player : MonoBehaviour, INamed
         Controls.Actions.Action0.performed += HandleAction0;
 
         Controls.Actions.Enable();
+        Car.GetComponent<Car>().enabled = true;
     }
 
     private void OnDisable()
@@ -120,6 +124,7 @@ public sealed class Player : MonoBehaviour, INamed
         Controls.Actions.Action0.performed -= HandleAction0;
 
         Controls.Actions.Disable();
+        Car.GetComponent<Car>().enabled = false;
     }
 
     private void OnDestroy() => Controls.Dispose();

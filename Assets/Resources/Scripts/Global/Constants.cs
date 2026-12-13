@@ -3,7 +3,7 @@ using UnityEngine;
 /// <summary>A static class containing all constants region grouped by origin class.</summary>
 public static class Constants
 {
-    ///<see cref="Car"/>
+    /// <see cref="Car"/>
     #region
 
     /// <summary>Default center of mass offset.</summary>
@@ -29,21 +29,21 @@ public static class Constants
 
     #endregion
 
-    ///<see cref="Consumable"/>
+    /// <see cref="Consumable"/>
     #region
 
     public const int MaxConsumableStack = 64;
 
     #endregion
 
-    ///<see cref="GameAction"/>
+    /// <see cref="GameAction"/>
     #region
 
     public const float MaxIdleBonusSeconds = 5f;
 
     #endregion
 
-    ///<see cref="MapGenerator"/>
+    /// <see cref="MapGenerator"/>
     #region
 
     public const int MapX = 50;
@@ -55,24 +55,24 @@ public static class Constants
 
     #endregion
 
-    ///<see cref="Rotator"/>
+    /// <see cref="Rotator"/>
     #region
 
-    /// <summary>Default frame count for a rotation to finish.</summary>
+    /// <summary>Default seconds for a rotation to finish.</summary>
     public const float SecondsPerRotation = 0.5f;
     /// <summary>Minimum rotation duration (seconds).</summary>
     public const float MinDuration = 0.0001f;
 
     #endregion
 
-    ///<see cref="Scoring"/>
+    /// <see cref="Scoring"/>
     #region
 
-    public const int NumHalfSeconds = 5;
+    public const int NumHalfSeconds = 15;
 
     #endregion
 
-    ///<see cref="StatModifier"/>
+    /// <see cref="StatModifier"/>
     #region
 
     /// <summary>Default diminishing factor for stacking modifiers.</summary>
@@ -80,7 +80,15 @@ public static class Constants
 
     #endregion
 
-    ///<see cref="INamed"/>
+    /// <see cref="Timer"/>
+    #region
+
+    /// <summary>Starting time for timer (seconds).</summary>
+    public const float StartingTime = 300f;
+
+    #endregion
+
+    /// <see cref="INamed"/>
     #region
 
     /// <summary>Default name for INamed children.</summary>

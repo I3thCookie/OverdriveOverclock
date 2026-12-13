@@ -5,8 +5,12 @@ using UnityEngine;
 public sealed class Scoring : MonoBehaviour
 {
     private readonly Queue<float> _Scores = new();
+
     private float TimeSinceScore = 0;
     private float ScoreSinceLast = 0;
+
+    public float TotalScore { get; private set; } = 0;
+    public bool Stopped { get; private set; } = false;
 
     public float PlayerScore => _Scores.Sum() + ScoreSinceLast;
 
@@ -23,6 +27,8 @@ public sealed class Scoring : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (Stopped) return;
+
         TimeSinceScore += Time.fixedDeltaTime;
         if (TimeSinceScore < 0.5f) return;
 
@@ -31,6 +37,13 @@ public sealed class Scoring : MonoBehaviour
         ScoreSinceLast = 0;
 
         while (_Scores.Count > Constants.NumHalfSeconds)
-            _Scores.Dequeue();
+            TotalScore += _Scores.Dequeue();
+    }
+
+    public void StopScoring()
+    {
+        Stopped = true;
+        while (_Scores.Count > 0)
+            TotalScore += _Scores.Dequeue();
     }
 }
