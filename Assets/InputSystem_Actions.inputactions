@@ -256,11 +256,33 @@
                 },
                 {
                     "name": "",
+                    "id": "94840b9f-a255-4c38-a1c6-48d929bad076",
+                    "path": "<Keyboard>/q",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Action5",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "5b11bf9b-bb34-4c52-bcc3-7725c3e6788c",
                     "path": "<Keyboard>/6",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
+                    "action": "Action6",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "11c760ec-e7de-4a7b-8c53-8e37869fe70d",
+                    "path": "<Keyboard>/e",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
                     "action": "Action6",
                     "isComposite": false,
                     "isPartOfComposite": false
@@ -278,11 +300,33 @@
                 },
                 {
                     "name": "",
+                    "id": "ffe84dae-86ef-43a8-9509-43b23be09dd3",
+                    "path": "<Keyboard>/z",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Action7",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "cb02d81a-c097-48fb-9440-7958860290f2",
                     "path": "<Keyboard>/8",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
+                    "action": "Action8",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "b275b315-d722-4af1-bd06-ea14c0e698ef",
+                    "path": "<Keyboard>/x",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
                     "action": "Action8",
                     "isComposite": false,
                     "isPartOfComposite": false
@@ -300,11 +344,33 @@
                 },
                 {
                     "name": "",
+                    "id": "395acfef-de57-42d7-b3f7-e48e97ac49c4",
+                    "path": "<Keyboard>/c",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Action9",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "715d8bba-eb98-46a7-ba47-0c951f11244e",
                     "path": "<Keyboard>/0",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
+                    "action": "Action0",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "32080c44-af83-45f1-b715-5e583c443a11",
+                    "path": "<Keyboard>/v",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
                     "action": "Action0",
                     "isComposite": false,
                     "isPartOfComposite": false

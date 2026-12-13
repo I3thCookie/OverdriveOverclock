@@ -746,13 +746,27 @@ MonoBehaviour:
   ChunkPrefabs:
   - RootPlane: {fileID: 6044563996650787364, guid: 72cd25f1190921f48b76c4508b4cfef6, type: 3}
     RoadWays: 00000000010000000200000003000000
+  - RootPlane: {fileID: 5297147448280072796, guid: 287338a44089c8c43870f8f2baeda4b3, type: 3}
+    RoadWays: 00000000010000000200000003000000
+  - RootPlane: {fileID: 8520947663500215709, guid: 64318c9a2465e1a4fa8a6088c5cc2ec0, type: 3}
+    RoadWays: 00000000010000000200000003000000
   - RootPlane: {fileID: 8192456158973425718, guid: a658fb419ca10e34eb7e2bf55e3a459d, type: 3}
+    RoadWays: 000000000100000002000000
+  - RootPlane: {fileID: 155558873191932201, guid: e45fa705dec3d5449bcb7202bd6a5c1b, type: 3}
+    RoadWays: 000000000100000002000000
+  - RootPlane: {fileID: 5846178896192463088, guid: 6bb5fa1d8e110844f8a4f695815eb637, type: 3}
     RoadWays: 000000000100000002000000
   - RootPlane: {fileID: 273187144547474305, guid: 37cc01e5c13a55e48b02ebefac0c06c9, type: 3}
     RoadWays: 0000000001000000
+  - RootPlane: {fileID: 3883787076307511312, guid: 40dd1ee45f4969645afa01b431b03a45, type: 3}
+    RoadWays: 0000000001000000
   - RootPlane: {fileID: 6312849061978938416, guid: 6ef5405086eb2914981ba2489a2a72db, type: 3}
     RoadWays: 0000000002000000
+  - RootPlane: {fileID: 1556427896481749156, guid: ad725a3256fe3be44817477db08c6fc0, type: 3}
+    RoadWays: 0000000002000000
   - RootPlane: {fileID: 6666769219398995716, guid: 392c32d22de71e449bfe869d4b9de93e, type: 3}
+    RoadWays: 00000000
+  - RootPlane: {fileID: 4948548536566181372, guid: 791b56c477607cd479e0b0f114d7f257, type: 3}
     RoadWays: 00000000
 --- !u!4 &1481547079
 Transform:

@@ -134,7 +134,7 @@ public sealed class Player : MonoBehaviour, INamed
     private static GameAction[] GetDefaultActionSet()
     {
         GameAction[] gameActions = new GameAction[10];
-        gameActions[0] = new BoostAction("TestBoostAction", 0.25f, 0, 20000);
+        gameActions[0] = new BoostAction("TestBoostAction", 0.25f, 0, 30000);
         gameActions[1] = new RotationAction("TestRotationAction1", 0.25f, 0, 0.25f, 180f, Axis.X);
         gameActions[2] = new RotationAction("TestRotationAction2", 0.25f, 0, 0.25f, 180f, Axis.Y);
         gameActions[3] = new RotationAction("TestRotationAction3", 0.25f, 0, 0.25f, 180f, Axis.Z);
