@@ -34,7 +34,12 @@ public sealed class Player : MonoBehaviour, INamed
         if (Scoring == null) Debug.Log($"No scoring found : {this}");
 
         Controls = new Controls();
+
+        Subscribe();
     }
+    
+    private void Subscribe() => Timer.TimerEnded += OnDisable;
+    public void Dispose() => Timer.TimerEnded -= OnDisable;
 
     void Update()
     {
@@ -102,6 +107,7 @@ public sealed class Player : MonoBehaviour, INamed
         Controls.Actions.Action0.performed += HandleAction0;
 
         Controls.Actions.Enable();
+        Car.GetComponent<Car>().enabled = true;
     }
 
     private void OnDisable()
@@ -118,6 +124,7 @@ public sealed class Player : MonoBehaviour, INamed
         Controls.Actions.Action0.performed -= HandleAction0;
 
         Controls.Actions.Disable();
+        Car.GetComponent<Car>().enabled = false;
     }
 
     private void OnDestroy() => Controls.Dispose();

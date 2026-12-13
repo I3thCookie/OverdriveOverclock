@@ -68,7 +68,7 @@ public static class Constants
     /// <see cref="Scoring"/>
     #region
 
-    public const int NumHalfSeconds = 5;
+    public const int NumHalfSeconds = 15;
 
     #endregion
 
