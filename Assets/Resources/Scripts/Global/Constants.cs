@@ -93,7 +93,7 @@ public static class Constants
     #region
 
     /// <summary>Starting time for timer (seconds).</summary>
-    public const float StartingTime = 300f;
+    public const float StartingTime = 82f;
 
     #endregion
 
