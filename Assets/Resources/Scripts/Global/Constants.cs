@@ -43,6 +43,15 @@ public static class Constants
 
     #endregion
 
+    /// <see cref="HitableObject"/>
+    #region
+
+    public const float BaseCollisionScore = 250f;
+
+    public const float DestoryWaitTime = 2.5f;
+
+    #endregion
+
     /// <see cref="MapGenerator"/>
     #region
 

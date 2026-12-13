@@ -14,6 +14,9 @@ public sealed class Scoring : MonoBehaviour
 
     public float PlayerScore => _Scores.Sum() + ScoreSinceLast;
 
+    void Awake() => Car.Collision += ScoreCollision;
+    public void Dispose() => Car.Collision -= ScoreCollision;
+
     public void ActionRegister(GameAction a, Car c)
     {
         float score = a.ActionScore * (Mathf.Abs(c.ForwardSpeed) + 1) / 10f;
@@ -24,6 +27,8 @@ public sealed class Scoring : MonoBehaviour
         }
         ScoreSinceLast += score;
     }
+    
+    public void ScoreCollision(Collision c) => ScoreSinceLast += c.relativeVelocity.magnitude * 10;
 
     void FixedUpdate()
     {

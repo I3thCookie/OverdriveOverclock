@@ -6,6 +6,8 @@ using UnityEngine.InputSystem;
 
 public sealed class Car : MonoBehaviour
 {
+    public static event Action<Collision> Collision;
+
     [Header("Rigid Body")]
     [field: SerializeField] public Rigidbody RigidBody { get; private set; } = null;
     [SerializeField] private Vector3 CenterMassOffset = Constants.CenterMassOffset;
@@ -139,6 +141,12 @@ public sealed class Car : MonoBehaviour
 
     public void Boost(float boost) =>
         RigidBody.AddRelativeForce(new Vector3(0f, 0f, boost), ForceMode.Impulse);
+
+    void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.TryGetComponent(out HitableObject enemy))
+            Collision?.Invoke(collision);
+    }
 
     // Range -1 to 1 inputs (1D Axis) : Accelerate and Steer
 

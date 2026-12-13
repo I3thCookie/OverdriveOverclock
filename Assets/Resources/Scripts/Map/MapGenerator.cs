@@ -27,6 +27,10 @@ public sealed class MapGenerator : MonoBehaviour
 
     private bool IsGenerated = false;
 
+    public int X => MapX;
+    public int Z => MapZ;
+    public float ChunkSize => Constants.ChunkSize;
+
     void Awake()
     {
         MapX = Math.Abs(MapX);
@@ -42,7 +46,7 @@ public sealed class MapGenerator : MonoBehaviour
         }
     }
 
-    void Start() => GenerateMap(); // temp
+    void Start() => GenerateMap();
 
     public bool GenerateMap()
     {
