@@ -34,7 +34,7 @@ namespace Resources.Scripts.StyleMeter
         public void GetSprite()
         {
             int i = Array.BinarySearch(CurrentScoreThresholds, Scoring.PlayerScore);
-            Index = i < 0 ? ~i : i;
+            Index = Mathf.Clamp(i < 0 ? ~i : i, 0, _styleSprites.Length);
         }
     }
 }
