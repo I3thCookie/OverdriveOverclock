@@ -1,0 +1,36 @@
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+public sealed class Scoring : MonoBehaviour
+{
+    private readonly Queue<float> _Scores = new();
+    private float TimeSinceScore = 0;
+    private float ScoreSinceLast = 0;
+
+    public float PlayerScore => _Scores.Sum() + ScoreSinceLast;
+
+    public void ActionRegister(GameAction a, Car c)
+    {
+        float score = a.ActionScore * (Mathf.Abs(c.ForwardSpeed) + 1) / 10f;
+        if (!float.IsFinite(score))
+        {
+            Debug.LogWarning($"Non-finite score {a.Name} : {score}");
+            return;
+        }
+        ScoreSinceLast += score;
+    }
+
+    void FixedUpdate()
+    {
+        TimeSinceScore += Time.fixedDeltaTime;
+        if (TimeSinceScore < 0.5f) return;
+
+        TimeSinceScore -= 0.5f;
+        _Scores.Enqueue(ScoreSinceLast);
+        ScoreSinceLast = 0;
+
+        while (_Scores.Count > Constants.NumHalfSeconds)
+            _Scores.Dequeue();
+    }
+}

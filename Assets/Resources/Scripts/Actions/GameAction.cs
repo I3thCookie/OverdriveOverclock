@@ -10,6 +10,10 @@ public abstract class GameAction : INamed, IRequiresStage
 
     public float TimeSinceLastUse => Time.time - LastUsed;
     public bool IsOffCooldown => TimeSinceLastUse >= Cooldown;
+    private float IdleBonus => Mathf.Clamp(TimeSinceLastUse, 0f, Constants.MaxIdleBonusSeconds) + 1f;
+    public float ActionScore => 5f * (RequiredStage + 1) * Cooldown * IdleBonus * ScoreMultiplier;
+
+    protected virtual float ScoreMultiplier => 1f;
 
     public GameAction(string name, float cooldown, int stage)
     {
@@ -33,6 +37,8 @@ public sealed class ActiveAction : GameAction
 {
     public StatusEffect Effect { get; }
 
+    protected override float ScoreMultiplier => Effect.Duration;
+
     public ActiveAction(string name, float cooldown, int stage, StatusEffect effect)
         : base(name, cooldown, stage) => Effect = effect;
 
@@ -42,6 +48,8 @@ public sealed class ActiveAction : GameAction
 public sealed class BoostAction : GameAction
 {
     public float Boost { get; }
+
+    protected override float ScoreMultiplier => Boost / 10000;
 
     public BoostAction(string name, float cooldown, int stage, float boost)
         : base(name, cooldown, stage) => Boost = boost;
@@ -53,6 +61,8 @@ public sealed class ConsumableAction : GameAction
 {
     public Consumable Consumable { get; }
 
+    protected override float ScoreMultiplier => Consumable.Stack / 8;
+
     public ConsumableAction(string name, float cooldown, int stage, Consumable consumable)
         : base(name, cooldown, stage) => Consumable = consumable;
 
@@ -62,6 +72,8 @@ public sealed class ConsumableAction : GameAction
 public sealed class RotationAction : GameAction
 {
     public Rotation Rotation { get; }
+
+    protected override float ScoreMultiplier => Rotation.Duration;
 
     public RotationAction(string name, float cooldown, int stage, Rotation rotation)
         : base(name, cooldown, stage) => Rotation = rotation;

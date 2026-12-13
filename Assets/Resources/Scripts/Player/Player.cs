@@ -7,6 +7,7 @@ public sealed class Player : MonoBehaviour, INamed
 {
     [SerializeField] private Rotator Rotator = null;
     [SerializeField] private Car Car = null; // Rotator target
+    [SerializeField] private Scoring Scoring = null;
 
     private Controls Controls;
 
@@ -24,11 +25,13 @@ public sealed class Player : MonoBehaviour, INamed
     public IReadOnlyList<Curse> Curses => _Curses;
 
     public int BaseJumpCount => (int)ApplyStatModifications(Constants.BaseJumps, Stat.Jumps);
+    public float Score => Scoring.PlayerScore;
 
     void Awake()
     {
         if (Rotator == null) Debug.Log($"No rotator found : {this}");
         if (Car == null) Debug.Log($"No car found : {this}");
+        if (Scoring == null) Debug.Log($"No scoring found : {this}");
 
         Controls = new Controls();
     }
@@ -38,8 +41,10 @@ public sealed class Player : MonoBehaviour, INamed
         for (int i = _Effects.Count - 1; i >= 0; i--)
             _Effects[i].Tick(Time.deltaTime);
         
-        if (Car.IsGrounded) Rotator.ClearRotationQueue();
+        Debug.Log(Score);
     }
+
+    void FixedUpdate() { if (Car.IsGrounded) Rotator.ClearRotationQueue(); }
 
     public bool TrySpend(float cost)
     {
@@ -81,7 +86,8 @@ public sealed class Player : MonoBehaviour, INamed
     {
         if (index is < 0 or > 9) return;
         GameAction action = _Actions[index];
-        action.TryUseAction(this);
+        if (!action.TryUseAction(this)) return;
+        Scoring.ActionRegister(action, Car);
     }
 
     private void OnEnable()

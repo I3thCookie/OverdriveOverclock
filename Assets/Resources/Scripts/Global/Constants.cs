@@ -36,6 +36,13 @@ public static class Constants
 
     #endregion
 
+    ///<see cref="GameAction"/>
+    #region
+
+    public const float MaxIdleBonusSeconds = 5f;
+
+    #endregion
+
     ///<see cref="MapGenerator"/>
     #region
 
@@ -55,6 +62,13 @@ public static class Constants
     public const float SecondsPerRotation = 0.5f;
     /// <summary>Minimum rotation duration (seconds).</summary>
     public const float MinDuration = 0.0001f;
+
+    #endregion
+
+    ///<see cref="Scoring"/>
+    #region
+
+    public const int NumHalfSeconds = 5;
 
     #endregion
 

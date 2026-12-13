@@ -7,7 +7,7 @@ using UnityEngine.InputSystem;
 public sealed class Car : MonoBehaviour
 {
     [Header("Rigid Body")]
-    [SerializeField] private Rigidbody RigidBody = null;
+    [field: SerializeField] public Rigidbody RigidBody { get; private set; } = null;
     [SerializeField] private Vector3 CenterMassOffset = Constants.CenterMassOffset;
 
     [Header("Wheels")]
