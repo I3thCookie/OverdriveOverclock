@@ -10,5 +10,10 @@ namespace Resources.Scripts.Scene
         {
             SceneManager.LoadScene(sceneName);
         }
+        
+        public void DoExitGame()
+        {
+            Application.Quit();
+        }
     }
 }
