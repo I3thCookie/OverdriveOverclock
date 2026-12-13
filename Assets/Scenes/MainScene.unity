@@ -1250,6 +1250,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed803b4f107822a4384502e296695789, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Resources.Scripts.StyleMeter.StyleMeter
+  Scoring: {fileID: 558055549}
   _styleImage: {fileID: 480661873}
   _wordImage: {fileID: 180559587}
   _styleSprites:
@@ -1276,6 +1277,18 @@ MonoBehaviour:
   - {fileID: 21300000, guid: b6bd9109a29603540b6542531facbd22, type: 3}
   - {fileID: 21300000, guid: e277bca18c4ec4f41af7318fdd828252, type: 3}
   - {fileID: 21300000, guid: 7ff43d442352953448060ad2b6f33773, type: 3}
+  CurrentScoreThresholds:
+  - 0
+  - 100
+  - 250
+  - 400
+  - 800
+  - 1500
+  - 2000
+  - 3000
+  - 5000
+  - 7000
+  - 10000
 --- !u!114 &1927058601
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1362,10 +1375,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
